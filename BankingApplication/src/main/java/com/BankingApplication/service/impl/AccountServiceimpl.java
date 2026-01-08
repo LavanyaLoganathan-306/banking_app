@@ -3,6 +3,7 @@ package com.BankingApplication.service.impl;
 import com.BankingApplication.mapper.AccountMapper;
 import com.BankingApplication.dto.Accountdto;
 import com.BankingApplication.entity.Account;
+import com.BankingApplication.exception.accountException;
 import com.BankingApplication.repository.AccountRepository;
 import com.BankingApplication.service.AccountService;
 import org.springframework.stereotype.Service;
@@ -34,7 +35,7 @@ public class AccountServiceimpl  implements AccountService {
 
        Account account = accountRepository
        .findById(id)
-       .orElseThrow(() -> new RuntimeException("Account does not exists"));
+       .orElseThrow(() -> new accountException("Account does not exists"));
 
        return AccountMapper.mapToAccountdto(account);
     }
@@ -43,7 +44,7 @@ public class AccountServiceimpl  implements AccountService {
     public Accountdto deposit(Long id, double amount){
         Account account = accountRepository
        .findById(id)
-       .orElseThrow(() -> new RuntimeException("Account does not exists"));
+       .orElseThrow(() -> new accountException("Account does not exists"));
        
         double total = account.getBalance() +amount;
         account.setBalance(total);
@@ -56,7 +57,7 @@ public class AccountServiceimpl  implements AccountService {
 
          Account account = accountRepository
        .findById(id)
-       .orElseThrow(() -> new RuntimeException("Account does not exists"));
+       .orElseThrow(() -> new accountException("Account does not exists"));
        
         if(account.getBalance() < amount){
             throw new RuntimeException("Insufficient Balance");
@@ -84,7 +85,7 @@ public class AccountServiceimpl  implements AccountService {
     public void deleteAccount(Long id) {
         Account account = accountRepository
        .findById(id)
-       .orElseThrow(() -> new RuntimeException("Account does not exits"));
+       .orElseThrow(() -> new accountException("Account does not exits"));
 
        accountRepository.deleteById(id);
     
